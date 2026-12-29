@@ -7,6 +7,7 @@ const ROUTES = [
   { href: '/home-4', label: 'Match line' },
   { href: '/home-5', label: 'Briefing in motion' },
   { href: '/home-6', label: 'Out of the noise' },
+  { href: '/home-7', label: 'The Private Introduction' },
 ]
 
 export function VariantSwitcher({ current }: { current: number }) {

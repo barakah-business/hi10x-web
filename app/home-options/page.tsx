@@ -13,6 +13,7 @@ const OPTIONS = [
   { href: '/home-4', name: 'Match line', description: 'WhatsApp chat beside the seven-stage matching path.' },
   { href: '/home-5', name: 'Briefing in motion', description: '3D core and cards orbiting a WhatsApp phone briefing.' },
   { href: '/home-6', name: 'Out of the noise', description: 'Noise clears into focus: sun, moon and match cards.' },
+  { href: '/home-7', name: 'The Private Introduction', description: 'Scroll-driven thread story: noise fans out, braids into one thread, and resolves into a WhatsApp briefing.' },
 ]
 
 export default function HomeOptionsPage() {
@@ -24,7 +25,7 @@ export default function HomeOptionsPage() {
           Landing page options
         </h1>
         <p className="mt-4 max-w-xl leading-relaxed text-[#4A5A6F]">
-          Six hero variants to compare. Open each link, then use the switcher on the page to move
+          Seven hero variants to compare. Open each link, then use the switcher on the page to move
           between them.
         </p>
         <ul className="mt-10 divide-y divide-[#0B1320]/10 border-y border-[#0B1320]/10">
