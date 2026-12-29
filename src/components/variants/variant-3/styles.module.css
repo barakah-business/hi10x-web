@@ -1,0 +1,251 @@
+.root {
+  --ink: #0b1f36;
+  --mute: #50637a;
+  --blue: #0f5f9c;
+  --cyan: #1fb4e8;
+  --red: #c4141c;
+  --line: #dbe5ee;
+  box-sizing: border-box;
+  margin: 0;
+  font-family: var(--font-variant), Montserrat, system-ui, sans-serif;
+  color: var(--ink);
+  background: #f5f8fb;
+  min-height: 100vh;
+}
+.root *,
+.root *::before,
+.root *::after {
+  box-sizing: border-box;
+}
+.hero {
+  min-height: 100vh;
+  padding: 22px 4vw;
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 24px;
+  align-content: center;
+}
+.logo {
+  grid-column: 1 / -1;
+  width: 170px;
+  height: auto;
+  display: block;
+}
+.hero h1 {
+  font-size: clamp(2rem, 3.2vw, 3.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 0 0 18px;
+}
+.hero p {
+  color: var(--mute);
+  line-height: 1.7;
+  margin: 0 0 26px;
+}
+.copy {
+  align-self: center;
+}
+.cta {
+  display: inline-block;
+  background: var(--red);
+  color: #fff;
+  padding: 16px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.hero small {
+  display: block;
+  color: var(--mute);
+  margin-top: 12px;
+  line-height: 1.7;
+}
+.board {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 8px;
+  padding: 16px;
+  min-width: 0;
+}
+.phone {
+  align-self: center;
+  border: 7px solid var(--ink);
+  border-radius: 30px;
+  height: 410px;
+  background: #eef3f7;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.phoneHeader {
+  background: var(--blue);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.8rem;
+  padding: 14px;
+}
+.chat {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 10px;
+  overflow: hidden;
+}
+.msg {
+  font-size: 0.74rem;
+  line-height: 1.5;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #fff;
+  align-self: flex-start;
+  max-width: 88%;
+  animation: msgIn 0.5s;
+}
+.msg.me {
+  align-self: flex-end;
+  background: #d5effb;
+}
+@keyframes msgIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.board svg {
+  width: 100%;
+  height: auto;
+  align-self: center;
+}
+.node {
+  cursor: pointer;
+}
+.lift {
+  transition: transform 0.6s;
+}
+.node.on .lift {
+  transform: translateY(-14px);
+}
+.top {
+  fill: #fff;
+  stroke: #b9cbdc;
+  transition: fill 0.5s;
+}
+.l {
+  fill: #cddbe8;
+}
+.r {
+  fill: #aec3d8;
+}
+.node.on .top {
+  fill: var(--blue);
+}
+.node.on .l {
+  fill: #0b4673;
+}
+.node.on .r {
+  fill: #08365a;
+}
+.node.match.on .top {
+  fill: var(--red);
+}
+.node.match.on .l {
+  fill: #951016;
+}
+.node.match.on .r {
+  fill: #740b10;
+}
+.ic {
+  fill: none;
+  stroke: var(--blue);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.node.on .ic {
+  stroke: #fff;
+}
+.board text {
+  font-family: var(--font-variant), Montserrat, sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  fill: var(--ink);
+  text-anchor: middle;
+}
+.path {
+  fill: none;
+  stroke: #cddbe8;
+  stroke-width: 4;
+}
+.flow {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 3;
+  stroke-dasharray: 4 12;
+  animation: flowMove 1s linear infinite;
+}
+@keyframes flowMove {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+.dot {
+  transition: transform 0.8s ease-in-out;
+  pointer-events: none;
+}
+.phases {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.phases button {
+  font-family: var(--font-variant), Montserrat, sans-serif;
+  font-weight: 600;
+  font-size: 0.8rem;
+  background: none;
+  border: 0;
+  border-top: 4px solid var(--line);
+  color: var(--mute);
+  padding: 10px 0;
+  cursor: pointer;
+  text-align: left;
+}
+.phases button[aria-pressed='true'] {
+  border-color: var(--blue);
+  color: var(--ink);
+}
+.root a:focus-visible,
+.root button:focus-visible,
+.node:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+@media (max-width: 960px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .board {
+    grid-template-columns: 1fr;
+  }
+  .phone {
+    width: 240px;
+    justify-self: center;
+    height: 320px;
+  }
+  .board text {
+    font-size: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root *,
+  .root *::before,
+  .root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
