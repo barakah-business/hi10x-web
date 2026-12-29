@@ -7,6 +7,13 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  webpack(config) {
+    config.resolve.alias = {
+      ...config.resolve.alias,
+      '@/components': './src/components',
+    }
+    return config
+  },
   turbopack: {
     rules: {
       "*.css": {
